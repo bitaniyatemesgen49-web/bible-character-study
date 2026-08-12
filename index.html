@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3bfd2">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Bible Character Study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff8fb;color:#29252a;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:760px;margin:auto;padding:14px 14px 92px}.hero{text-align:center;padding:18px 6px}
+.cross{font-size:28px}.hero h1{font-size:38px;line-height:.9;margin:3px;font-weight:900;letter-spacing:1px}.hero h2{font-size:19px;margin:5px}.tag{display:inline-block;background:#d9c9ea;padding:7px 14px;border-radius:30px;font-style:italic}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 13px;position:sticky;top:0;background:#fff8fb;z-index:3}
+nav button{white-space:nowrap;border:1px solid #e4d9df;background:#fff;border-radius:20px;padding:9px 13px;font-weight:750}.active{background:#29252a!important;color:white}
+.view{display:none}.view.activeView{display:block}.card{background:#fffdf9;border:1px solid #e8dfe3;border-radius:20px;padding:16px;margin:11px 0;box-shadow:0 7px 22px #5a3e4d10}
+h3{margin:0 0 5px}.muted{color:#716a70;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.character{padding:15px;border-radius:18px;background:#fff;border:1px solid #e8dfe3}.character b{display:block;font-size:17px}.character small{color:#716a70}
+button{font:inherit;cursor:pointer}.full{width:100%;border:0;border-radius:13px;padding:11px;margin-top:8px;background:#29252a;color:#fff;font-weight:800}
+input,textarea{width:100%;border:1px solid #ddd2d9;border-radius:12px;padding:11px;background:#fff;font:inherit}textarea{min-height:110px;resize:vertical}
+.section{padding:14px;border-radius:18px;margin:10px 0}.pink{background:#fff0f5;border-left:6px solid #f3bfd2}.lav{background:#f5f0fb;border-left:6px solid #d9c9ea}.green{background:#f2f6e8;border-left:6px solid #dce7c2}
+.back{background:white;color:#29252a;border:1px solid #ddd2d9}.delete{background:#eee;color:#29252a}.empty{text-align:center;padding:30px;color:#756d73}
+.bottom{position:fixed;bottom:0;left:0;right:0;padding:10px 14px;background:#fffdfbf2;border-top:1px solid #eadfe5;backdrop-filter:blur(8px)}.bottom button{width:100%;padding:12px;border:0;border-radius:14px;background:#29252a;color:#fff;font-weight:850}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:33px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="cross">✝</div><h1>BIBLE</h1><h2>CHARACTER STUDY</h2><span class="tag">Learning from their story. Growing in our faith. ♥</span></header>
+
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('characters',this)">Characters</button>
+<button onclick="show('studies',this)">My Studies</button>
+<button onclick="show('new',this)">＋ New Study</button>
+</nav>
+
+<section id="home" class="view activeView">
+<div class="card"><h3>Welcome ♥</h3><p class="muted">Choose a Bible character and explore their story, struggles, faith, and lessons for your life.</p><button class="full" onclick="show('characters')">Explore characters</button></div>
+<div class="card"><h3>Quick Start</h3><div class="grid" id="quick"></div></div>
+</section>
+
+<section id="characters" class="view">
+<div class="card"><h3>Bible Characters</h3><input id="search" placeholder="Search a character..." oninput="renderCharacters()"></div>
+<div class="grid" id="charactersGrid"></div>
+</section>
+
+<section id="studies" class="view">
+<div class="card"><h3>My Saved Studies</h3><div id="studyList"></div></div>
+</section>
+
+<section id="new" class="view">
+<div class="card"><h3 id="formTitle">New Bible Character Study</h3>
+<label>Character</label><input id="f_character" placeholder="e.g. Peter">
+<label>Known for</label><input id="f_known" placeholder="Faith, courage, restoration...">
+<div class="section pink"><h3>1. ♥ Their Story</h3><p class="muted">Where do we find them in the Bible? Tell their story in your own words.</p><input id="f_books" placeholder="Book(s)"><input id="f_chapters" placeholder="Chapter(s)" style="margin-top:7px"><textarea id="f_story" placeholder="Their story..." style="margin-top:7px"></textarea></div>
+<div class="section lav"><h3>2. ☆ Character Traits</h3><textarea id="f_traits" placeholder="What words describe this person?"></textarea></div>
+<div class="section pink"><h3>3. ♥ Key Verse(s)</h3><textarea id="f_verses" placeholder="Verse references and notes..."></textarea></div>
+<div class="section green"><h3>4. ♥ What Can We Learn?</h3><textarea id="f_learn" placeholder="What can we learn?"></textarea><textarea id="f_apply" placeholder="How can we apply this today?" style="margin-top:7px"></textarea></div>
+<div class="section pink"><h3>5. ☁ Challenges They Faced</h3><textarea id="f_challenges"></textarea></div>
+<div class="section green"><h3>6. ♥ How Did God Use Them?</h3><textarea id="f_used"></textarea></div>
+<div class="section lav"><h3>7. ☆ Biggest Takeaway</h3><textarea id="f_takeaway"></textarea></div>
+<div class="section pink"><h3>8. ✝ A Prayer</h3><textarea id="f_prayer" placeholder="Dear God..."></textarea></div>
+<button class="full" onclick="save()">♥ Save Study</button><button class="full back" onclick="show('home')">Cancel</button>
+</div>
+</section>
+</main>
+<div class="bottom"><button onclick="show('new')">＋ Start a Bible Character Study</button></div>
+
+<script>
+const chars=[
+["Peter","Faith, failure & restoration","Matthew 14; 16; 26 • John 21"],
+["Paul","Grace, mission & perseverance","Acts 9–28"],
+["David","Worship, courage & repentance","1 Samuel 16–31 • 2 Samuel"],
+["Moses","Leadership, obedience & trust","Exodus 1–40"],
+["Esther","Courage & purpose","Esther 1–10"],
+["Ruth","Loyalty & faithfulness","Ruth 1–4"],
+["Mary","Faith & humble obedience","Luke 1–2"],
+["Joseph","Forgiveness & God's providence","Genesis 37–50"],
+["Daniel","Faithfulness under pressure","Daniel 1–6"],
+["Abraham","Faith & trusting God's promise","Genesis 12–25"],
+["Hannah","Prayer & dedication","1 Samuel 1–2"],
+["Nehemiah","Prayer, leadership & rebuilding","Nehemiah 1–13"]
+];
+let editIndex=-1;
+const fields=["character","known","books","chapters","story","traits","verses","learn","apply","challenges","used","takeaway","prayer"];
+function show(id,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('activeView'));document.getElementById(id).classList.add('activeView');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{const b=[...document.querySelectorAll('nav button')].find(x=>x.textContent.toLowerCase().includes(id==='new'?'new':id));if(b)b.classList.add('active')}if(id==='characters')renderCharacters();if(id==='studies')renderStudies();if(id==='home')renderQuick();scrollTo(0,0)}
+function renderQuick(){document.getElementById('quick').innerHTML=chars.slice(0,4).map(c=>`<div class="character" onclick="prefill('${c[0]}')"><b>${c[0]}</b><small>${c[1]}</small></div>`).join('')}
+function renderCharacters(){let q=(document.getElementById('search')?.value||'').toLowerCase();let a=chars.filter(c=>c[0].toLowerCase().includes(q)||c[1].toLowerCase().includes(q));document.getElementById('charactersGrid').innerHTML=a.map(c=>`<div class="character"><b>${c[0]}</b><small>${c[1]}</small><small style="display:block;margin-top:5px">${c[2]}</small><button class="full" onclick="prefill('${c[0]}')">Study ${c[0]}</button></div>`).join('')||'<div class="empty">No characters found.</div>'}
+function prefill(name){newStudy();document.getElementById('f_character').value=name;let c=chars.find(x=>x[0]===name);if(c)document.getElementById('f_known').value=c[1];show('new')}
+function newStudy(){editIndex=-1;fields.forEach(f=>document.getElementById('f_'+f).value='');document.getElementById('formTitle').textContent='New Bible Character Study'}
+function save(){let o={};fields.forEach(f=>o[f]=document.getElementById('f_'+f).value);o.date=new Date().toLocaleString();let all=JSON.parse(localStorage.getItem('bibleStudies')||'[]');if(editIndex>=0)all[editIndex]=o;else all.unshift(o);localStorage.setItem('bibleStudies',JSON.stringify(all));alert('Study saved ♥');show('studies')}
+function renderStudies(){let a=JSON.parse(localStorage.getItem('bibleStudies')||'[]');let el=document.getElementById('studyList');if(!a.length){el.innerHTML='<div class="empty">You have no saved studies yet.<br>Start your first one ♥</div>';return}el.innerHTML=a.map((s,i)=>`<div class="character" style="margin:8px 0"><b>${esc(s.character||'Untitled')}</b><small>${esc(s.known||'Bible character study')} · ${esc(s.date||'')}</small><button class="full" onclick="edit(${i})">Open study</button><button class="full delete" onclick="del(${i})">Delete</button></div>`).join('')}
+function edit(i){let a=JSON.parse(localStorage.getItem('bibleStudies')||'[]');let s=a[i];editIndex=i;fields.forEach(f=>document.getElementById('f_'+f).value=s[f]||'');document.getElementById('formTitle').textContent='Edit Bible Character Study';show('new')}
+function del(i){if(confirm('Delete this study?')){let a=JSON.parse(localStorage.getItem('bibleStudies')||'[]');a.splice(i,1);localStorage.setItem('bibleStudies',JSON.stringify(a));renderStudies()}}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+renderQuick();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+</script>
+</body></html>
